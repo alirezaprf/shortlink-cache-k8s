@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: test-deployment
+spec:
+  replicas: 2 # number of replicas to run
+  selector:
+    matchLabels:
+      app: test-app
+  template:
+    metadata:
+      labels:
+        app: test-app
+    spec:
+      containers:
+      - name: test-container
+        image: shortlink-cache-k8s:local
+        ports:
+        - containerPort: 5000 # port to expose
+        envFrom:
+        - configMapRef:
+            name: my-configs
