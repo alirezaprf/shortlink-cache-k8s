@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: my-configs
+data:
+  ENDPOINT: "/short"
+  EXPIRE_TIME: "300"
+  REDIS_SERVER_NAME: redis-service
+  REDIS_PORT: "6379"
+  PUBLIC_BASE: "http://127.0.0.1:8081"

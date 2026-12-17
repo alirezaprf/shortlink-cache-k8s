@@ -1,20 +1,25 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: test-deployment
+  name: shortlink
 spec:
   replicas: 2 # number of replicas to run
   selector:
     matchLabels:
-      app: test-app
+      app: shortlink
   template:
     metadata:
       labels:
-        app: test-app
+        app: shortlink
     spec:
       containers:
-      - name: test-container
+      - name: shortlink
         image: shortlink-cache-k8s:local
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 5000
+          periodSeconds: 3
         ports:
         - containerPort: 5000 # port to expose
         envFrom:

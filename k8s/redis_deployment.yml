@@ -3,6 +3,8 @@ kind: Deployment
 metadata:
   name: redis-deployment
 spec:
+  strategy:
+    type: Recreate
   replicas: 1
   selector:
     matchLabels:
@@ -14,7 +16,12 @@ spec:
     spec:
       containers:
       - name: redis
-        image: redis:7
+        image: redis:7-alpine
+        args: ["--appendonly", "yes"]
+        readinessProbe:
+          exec:
+            command: ["redis-cli", "ping"]
+          periodSeconds: 3
         ports:
         - containerPort: 6379
         volumeMounts:

@@ -1,0 +1,46 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+      - run: docker compose up --build --wait --wait-timeout 120
+      - run: bash tests/compose.sh
+      - if: failure()
+        run: docker compose logs --tail 40
+      - if: always()
+        run: docker compose down -v
+
+  kubernetes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          cluster_name: demo
+      - name: Build and load the local image
+        run: |
+          docker build -t shortlink-cache-k8s:local -f app/dockerfile app
+          kind load docker-image shortlink-cache-k8s:local --name demo
+      - run: bash tests/kind.sh
+      - if: failure()
+        run: |
+          kubectl get pods,svc,deploy,pvc,jobs
+          kubectl get events --sort-by=.lastTimestamp | tail -40

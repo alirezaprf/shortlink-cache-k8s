@@ -4,9 +4,9 @@ metadata:
   name: app-service
 spec:
   selector:
-    app: test-app
+    app: shortlink
   ports:
-    - name: test-app
+    - name: shortlink
       protocol: TCP
       port: 5000
       targetPort: 5000

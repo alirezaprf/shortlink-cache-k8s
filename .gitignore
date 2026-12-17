@@ -1,0 +1,17 @@
+.env
+.env.*
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.log
+*.zip
+*.rar
+*.pdf
+*.sql
+*.dump
+*.pem
+*.key
+*secret*.yml
+*secret*.yaml
+kubeconfig*
