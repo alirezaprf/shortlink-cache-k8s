@@ -89,6 +89,8 @@ The demo accepts arbitrary HTTP and HTTPS destinations and has no authentication
 
 ## Project history
 
+I built this project for the **Cloud Computing course at Amirkabir University of Technology**.
+
 The three archive commits cover **April 18–May 10, 2023**. They reconstruct selected coursework files from ZIP modification times. The original implementation called an external shortening API, cached its response and reported the pod hostname. Its two-replica deployment and Redis volume claim are retained.
 
 The December 2026 edition adds a local provider, URL validation, readiness checks, Compose and automated tests. Credentials, machine-specific volume paths and assignment documents were excluded before import.
